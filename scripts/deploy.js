@@ -19,17 +19,17 @@ async function deploy() {
 		// 2. Set Cloudflare secrets from .env.production
 		console.log('🔐 Setting Cloudflare secrets...');
 
-		const secretsToSet = ['TWILIO_ACCOUNT_SID', 'TWILIO_AUTH_TOKEN', 'TWILIO_FROM_NUMBER', 'TWILIO_TO_NUMBER'];
-		for (const secretName of secretsToSet) {
-			if (envConfig[secretName]) {
-				console.log(`Setting secret: ${secretName}`);
-				execSync(`echo "${envConfig[secretName]}" | wrangler secret put ${secretName}`, { stdio: 'inherit' });
-			} else {
-				console.log(`⚠️  Warning: ${secretName} not found in .env`);
-			}
-		}
+		// const secretsToSet = ['TWILIO_ACCOUNT_SID', 'TWILIO_AUTH_TOKEN', 'TWILIO_FROM_NUMBER', 'TWILIO_TO_NUMBER'];
+		// for (const secretName of secretsToSet) {
+		// 	if (envConfig[secretName]) {
+		// 		console.log(`Setting secret: ${secretName}`);
+		// 		execSync(`echo "${envConfig[secretName]}" | wrangler secret put ${secretName}`, { stdio: 'inherit' });
+		// 	} else {
+		// 		console.log(`⚠️  Warning: ${secretName} not found in .env`);
+		// 	}
+		// }
 		console.log('🚀 Deploying to Cloudflare...');
-		execSync('npm run deploy', { stdio: 'inherit' });
+		execSync('npx wrangler deploy', { stdio: 'inherit' });
 
 		console.log('🎉 Deployment completed successfully!');
 	} catch (error) {
