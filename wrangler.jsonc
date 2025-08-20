@@ -1,0 +1,15 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "http-status-codes-sms",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-08-20",
+	"observability": {
+		"enabled": true
+	},
+	"triggers": {
+		"crons": [
+			// Run every 3 days at 9:00 AM UTC (adjust to your preferred learning time)
+			"0 9 */3 * *" // Runs every 3 days at 9:00 AM UTC (adjust to your preferred learning time)
+		]
+	}
+}
